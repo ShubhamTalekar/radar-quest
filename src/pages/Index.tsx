@@ -244,19 +244,15 @@ const Index = () => {
         <div className="space-y-4">
           <h2 className="text-2xl font-bold text-foreground">Your Tasks</h2>
           
-          <div className="flex justify-between items-center">
-            <TaskFilters
-              selectedCategory={selectedCategory}
-              onCategoryChange={setSelectedCategory}
-            />
-            <div className="flex gap-2">
-              <Button onClick={() => setIsAddDialogOpen(true)} className="bg-gradient-primary shadow-glow">
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-col sm:flex-row gap-2 w-full">
+              <Button onClick={() => setIsAddDialogOpen(true)} className="bg-gradient-primary shadow-glow flex-1">
                 <Plus className="mr-2 h-4 w-4" />
                 Add Task
               </Button>
               <AlertDialog>
                 <AlertDialogTrigger asChild>
-                  <Button variant="destructive">
+                  <Button variant="destructive" className="flex-1">
                     Reset All Points
                   </Button>
                 </AlertDialogTrigger>
@@ -276,6 +272,10 @@ const Index = () => {
                 </AlertDialogContent>
               </AlertDialog>
             </div>
+            <TaskFilters
+              selectedCategory={selectedCategory}
+              onCategoryChange={setSelectedCategory}
+            />
           </div>
 
           {activeTasks.length > 0 && (
